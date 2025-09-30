@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Kitchen</title>
+
+    <!-- A-Frame Libraries -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="http://realitas.id/VRTour/aframe-href-component.js"></script>
+  </head>
+
+  <body>
+    <a-scene>
+      <!-- Assets -->
+      <a-assets>
+        <img id="kitchen" src="assets/kitchen.jpg" />
+        <img id="info" src="assets/info.png" />
+      </a-assets>
+
+      <!-- 360 Sky -->
+      <a-sky id="sky" src="#kitchen"></a-sky>
+
+      <!-- Camera & Cursor -->
+      <a-entity position="0 1.8 4">
+        <a-camera
+          id="camera"
+          look-controls=""
+          wasd-controls-enabled="true"
+          camera="active:true"
+          rotation="-1.3750987083139854 -3.0939720937064483 0"
+          position="0 0 0"
+        >
+          <a-ring
+            position="0 0 -3"
+            radius-inner="0.2"
+            radius-outer="0.3"
+            material="color: cyan; shader: flat"
+            cursor="fuse: true; fuseTimeout: 1500"
+            geometry="primitive:ring;radiusOuter:0.30;radiusInner:0.20"
+            raycaster=""
+            scale="0.4628376812078244 0.4628376812078244 0.4628376812078244"
+          ></a-ring>
+        </a-camera>
+      </a-entity>
+
+      <!-- Navigation Link to Living Room -->
+      <a-entity position="-4 3 0" rotation="0 -320 0" href="lt1.html">
+        <a-plane
+          color="red"
+          height="0.8"
+          width="1.5"
+          opacity="0.6"
+          side="double"
+        ></a-plane>
+        <a-text
+          value="Living Room"
+          align="center"
+          color="white"
+          width="6"
+          position="0 0 0.01"
+        ></a-text>
+      </a-entity>
+
+      <!--Navigation Link to Bedroom  -->
+      <a-entity position="-4 2 0" rotation="0 -320 0" href="lt3.html">
+        <a-plane
+          color="red"
+          height="0.8"
+          width="1.5"
+          opacity="0.6"
+          side="double"
+        ></a-plane>
+        <a-text
+          value="Bedroom"
+          align="center"
+          color="white"
+          width="6"
+          position="0 0 0.01"
+        ></a-text>
+      </a-entity>
+     
+      <!-- Tempat sekarang -->
+      <a-entity position="-4 1 0" rotation="0 -320 0" href="lt2.html">
+        <a-plane
+          color="grey"
+          height="0.8"
+          width="1.5"
+          opacity="0.6"
+          side="double"
+        ></a-plane>
+        <a-text
+          value="Kitchen"
+          align="center"
+          color="white"
+          width="6"
+          position="0 0 0.01"
+        ></a-text>
+      </a-entity>
+
+      <!-- Info Button Entity -->
+      <a-entity
+        id="infoCircle"
+        geometry="primitive: circle; radius: 0.75"
+        material="color: white; side: double; opacity: 0.5"
+        position="-5 1 7.5"
+        rotation="0 -225 0"
+        class="clickable"
+      ></a-entity>
+
+      <!-- Info Image (Clickable) -->
+      <a-image
+        src="#info"
+        position="-4.9 1 7.5"
+        rotation="0 -225 0"
+        scale="1 1 1"
+        event-set__enter="_event: mouseenter; scale: 1.2 1.2 1.2"
+        event-set__leave="_event: mouseleave; scale: 1 1 1"
+        onclick="showInfo('Berikut ini merupakan suasana dapur')"
+      ></a-image>
+    </a-scene>
+
+    <!-- Info Modal -->
+    <div
+      id="infoBox"
+      style="
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+      "
+    >
+      <span id="infoText"></span>
+      <br />
+      <button onclick="hideInfo()" style="margin-left: 10px">Tutup</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      function showInfo(text) {
+        document.getElementById("infoText").innerText = text;
+        document.getElementById("infoBox").style.display = "block";
+      }
+
+      function hideInfo() {
+        document.getElementById("infoBox").style.display = "none";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const circle = document.querySelector("#infoCircle");
+
+      });
+    </script>
+  </body>
+</html>
